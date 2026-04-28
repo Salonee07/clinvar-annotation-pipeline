@@ -1,0 +1,11 @@
+##fileformat=VCFv4.2
+##pipeline=VCF_ACMG_Pipeline
+##fileDate=20260428
+##INFO=<ID=VT,Number=1,Type=String,Description='Variant Type'>
+##INFO=<ID=SVTYPE,Number=1,Type=String,Description='Structural Variant Type'>
+##INFO=<ID=SVLEN,Number=1,Type=Integer,Description='Difference in length'>
+##FORMAT=<ID=GT,Number=1,Type=String,Description='Genotype'>
+##FORMAT=<ID=DP,Number=1,Type=Integer,Description='Read Depth'>
+##FORMAT=<ID=AF,Number=1,Type=Float,Description='Allele Frequency'>
+#CHROM	POS	ID	REF	ALT	QUAL	FILTER	INFO
+1	5	.	A	T	30	PASS	VT=SNP

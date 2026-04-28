@@ -1,0 +1,47 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+env/
+.env
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Nextflow
+.nextflow/
+work/
+results/
+*.out
+*.log
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Large files
+*.bam
+*.bai
+*.vcf.gz
+*.fa.gz
+humandb/
+vep_data/
+
+# Docker
+.dockerignore
+
+# Build
+*.egg-info/
+dist/
+build/

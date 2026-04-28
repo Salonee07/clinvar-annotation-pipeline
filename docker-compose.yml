@@ -1,0 +1,19 @@
+version: '3.8'
+
+services:
+  website:
+    build: .
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./website:/app/website
+    command: python3 -m http.server 8000 --directory website
+
+  pipeline:
+    build: .
+    volumes:
+      - ./test_data:/app/test_data
+      - ./results:/app/results
+    environment:
+      - PYTHONPATH=/app
+    command: tail -f /dev/null

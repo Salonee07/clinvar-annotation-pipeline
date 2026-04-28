@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Features - VCF ACMG Pipeline</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="container">
+                <a href="index.html" class="logo">ACMG Pipeline</a>
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="features.html">Features</a></li>
+                    <li><a href="docs.html">Documentation</a></li>
+                    <li><a href="try.html">Try It</a></li>
+                    <li><a href="https://github.com/yourusername/vcf-acmg-pipeline">GitHub</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <section class="page-header">
+        <div class="container">
+            <h1>Pipeline Features</h1>
+            <p>Comprehensive genetic variant analysis capabilities</p>
+        </div>
+    </section>
+
+    <section class="features-detail">
+        <div class="container">
+            <div class="feature-section">
+                <div class="feature-content">
+                    <h2>Multi-Format Input Support</h2>
+                    <p>The pipeline accepts multiple input formats with automatic format detection:</p>
+                    <ul>
+                        <li><strong>VCF files</strong> - Standard Variant Call Format for genetic variants</li>
+                        <li><strong>FASTA files</strong> - Convert sequences to VCF automatically</li>
+                        <li><strong>Pedigree data</strong> - Two parental genomes for child prediction</li>
+                    </ul>
+                    <p>Supports all genome types including nuclear, mitochondrial, chloroplast, and sex chromosomes with automatic detection.</p>
+                </div>
+                <div class="feature-icon-large">📁</div>
+            </div>
+
+            <div class="feature-section">
+                <div class="feature-content">
+                    <h2>ACMG Criteria Filtering</h2>
+                    <p>Filter variants according to American College of Medical Genetics and Genomics standards:</p>
+                    <table class="criteria-table">
+                        <thead>
+                            <tr>
+                                <th>Criteria</th>
+                                <th>Description</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>PVS1</td><td>Null variant in gene where LOF is known mechanism</td></tr>
+                            <tr><td>PS1</td><td>Same amino acid change as established pathogenic variant</td></tr>
+                            <tr><td>PM2</td><td>Absent from population databases (gnomAD max AF < 0.001)</td></tr>
+                            <tr><td>PP1</td><td>Cosegregation with disease in multiple affected relatives</td></tr>
+                            <tr><td>BA1</td><td>MAF > 5% in population databases</td></tr>
+                        </tbody>
+                    </table>
+                    <p>Configurable thresholds for CADD scores and gnomAD allele frequency.</p>
+                </div>
+                <div class="feature-icon-large">🔬</div>
+            </div>
+
+            <div class="feature-section">
+                <div class="feature-content">
+                    <h2>Clinical Interpretation</h2>
+                    <p>Each variant receives comprehensive clinical annotation:</p>
+                    <ul>
+                        <li><strong>Gene Function</strong> - Biological role of the gene</li>
+                        <li><strong>Associated Diseases</strong> - Known disease linkages and inheritance patterns</li>
+                        <li><strong>Drug Response</strong> - Targeted therapy recommendations</li>
+                        <li><strong>ACMG Criteria Explanation</strong> - Detailed description of each criteria met</li>
+                    </ul>
+                    <p>Curated database includes TP53, BRCA1/2, MLH1, APC, LDLR, F8, and more.</p>
+                </div>
+                <div class="feature-icon-large">🏥</div>
+            </div>
+
+            <div class="feature-section">
+                <div class="feature-content">
+                    <h2>Pedigree Analysis</h2>
+                    <p>Predict inheritance and disease risk from parental genomes:</p>
+                    <ul>
+                        <li><strong>Child Genome Prediction</strong> - With recombination modeling</li>
+                        <li><strong>Variant Tracking</strong> - Follows inheritance from each parent</li>
+                        <li><strong>Disease Probability</strong> - Calculates risk based on inheritance mode</li>
+                    </ul>
+                    <p>Supports autosomal dominant, autosomal recessive, and X-linked inheritance patterns.</p>
+                </div>
+                <div class="feature-icon-large">👨‍👩‍👧</div>
+            </div>
+
+            <div class="feature-section">
+                <div class="feature-content">
+                    <h2>Robust Genome Handling</h2>
+                    <p>Works correctly with all genome types:</p>
+                    <ul>
+                        <li><strong>Nuclear DNA</strong> - Chromosomes 1-22, X, Y</li>
+                        <li><strong>Mitochondrion</strong> - MT, NC_012920.1 (~16.5kb circular)</li>
+                        <li><strong>Chloroplast</strong> - Plastid sequences</li>
+                        <li><strong>Sex Chromosomes</strong> - Proper handling of X and Y</li>
+                    </ul>
+                    <p>Automatic detection, normalization, and circular genome support.</p>
+                </div>
+                <div class="feature-icon-large">🧬</div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>VCF ACMG Pipeline - Open Source Bioinformatics Tool</p>
+            <p class="license">MIT License</p>
+        </div>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,491 @@
+:root {
+    --primary-color: #2c3e50;
+    --secondary-color: #3498db;
+    --accent-color: #e74c3c;
+    --background-color: #f8f9fa;
+    --text-color: #333;
+    --light-gray: #e9ecef;
+    --border-color: #dee2e6;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    color: var(--text-color);
+    background-color: var(--background-color);
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.navbar {
+    background-color: var(--primary-color);
+    padding: 1rem 0;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.navbar .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: white;
+    text-decoration: none;
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 2rem;
+}
+
+.nav-links a {
+    color: white;
+    text-decoration: none;
+    transition: opacity 0.3s;
+}
+
+.nav-links a:hover {
+    opacity: 0.8;
+}
+
+.hero {
+    background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+    color: white;
+    padding: 5rem 0;
+    text-align: center;
+}
+
+.hero h1 {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+}
+
+.tagline {
+    font-size: 1.3rem;
+    opacity: 0.9;
+    margin-bottom: 2rem;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+}
+
+.btn {
+    padding: 0.8rem 2rem;
+    border-radius: 5px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+.btn-primary {
+    background-color: white;
+    color: var(--secondary-color);
+}
+
+.btn-secondary {
+    background-color: transparent;
+    border: 2px solid white;
+    color: white;
+}
+
+section {
+    padding: 4rem 0;
+}
+
+.features-preview {
+    background-color: white;
+}
+
+.features-preview h2,
+.quick-start h2,
+.supported-genomes h2 {
+    text-align: center;
+    margin-bottom: 3rem;
+    color: var(--primary-color);
+}
+
+.feature-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+}
+
+.feature-card {
+    background: var(--background-color);
+    padding: 2rem;
+    border-radius: 10px;
+    text-align: center;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.feature-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+.feature-icon {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+}
+
+.feature-card h3 {
+    color: var(--primary-color);
+    margin-bottom: 1rem;
+}
+
+.code-block {
+    background-color: var(--primary-color);
+    color: #f8f9fa;
+    padding: 2rem;
+    border-radius: 10px;
+    font-family: 'Courier New', monospace;
+    overflow-x: auto;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.code-block code {
+    line-height: 1.8;
+}
+
+.supported-genomes {
+    background-color: white;
+}
+
+.genome-table {
+    width: 100%;
+    max-width: 800px;
+    margin: 0 auto;
+    border-collapse: collapse;
+}
+
+.genome-table th,
+.genome-table td {
+    padding: 1rem;
+    text-align: left;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.genome-table th {
+    background-color: var(--secondary-color);
+    color: white;
+}
+
+.genome-table tr:hover {
+    background-color: var(--background-color);
+}
+
+footer {
+    background-color: var(--primary-color);
+    color: white;
+    padding: 2rem 0;
+    text-align: center;
+}
+
+footer .license {
+    opacity: 0.7;
+    font-size: 0.9rem;
+    margin-top: 0.5rem;
+}
+
+@media (max-width: 768px) {
+    .hero h1 {
+        font-size: 2rem;
+    }
+
+    .nav-links {
+        gap: 1rem;
+    }
+
+    .hero-buttons {
+        flex-direction: column;
+    }
+}
+
+.page-header {
+    background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+    color: white;
+    padding: 3rem 0;
+    text-align: center;
+}
+
+.page-header h1 {
+    font-size: 2.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.page-header p {
+    font-size: 1.2rem;
+    opacity: 0.9;
+}
+
+.features-detail {
+    background-color: white;
+    padding: 4rem 0;
+}
+
+.feature-section {
+    display: flex;
+    align-items: center;
+    gap: 3rem;
+    padding: 2rem 0;
+    border-bottom: 1px solid var(--light-gray);
+}
+
+.feature-section:last-child {
+    border-bottom: none;
+}
+
+.feature-content {
+    flex: 1;
+}
+
+.feature-content h2 {
+    color: var(--primary-color);
+    margin-bottom: 1rem;
+}
+
+.feature-content ul {
+    margin: 1rem 0;
+    padding-left: 1.5rem;
+}
+
+.feature-content li {
+    margin: 0.5rem 0;
+}
+
+.feature-icon-large {
+    font-size: 5rem;
+    flex-shrink: 0;
+}
+
+.criteria-table,
+.params-table,
+.output-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1rem 0;
+}
+
+.criteria-table th,
+.criteria-table td,
+.params-table th,
+.params-table td,
+.output-table th,
+.output-table td {
+    padding: 0.8rem;
+    text-align: left;
+    border-bottom: 1px solid var(--light-gray);
+}
+
+.criteria-table th,
+.params-table th,
+.output-table th {
+    background-color: var(--secondary-color);
+    color: white;
+}
+
+.documentation .container {
+    display: grid;
+    grid-template-columns: 250px 1fr;
+    gap: 3rem;
+}
+
+.docs-sidebar {
+    position: sticky;
+    top: 80px;
+    background-color: var(--background-color);
+    padding: 1.5rem;
+    border-radius: 10px;
+    margin-bottom: 2rem;
+}
+
+.docs-sidebar h3 {
+    margin-bottom: 1rem;
+    color: var(--primary-color);
+}
+
+.docs-sidebar ul {
+    list-style: none;
+}
+
+.docs-sidebar li {
+    margin: 0.5rem 0;
+}
+
+.docs-sidebar a {
+    color: var(--text-color);
+    text-decoration: none;
+}
+
+.docs-sidebar a:hover {
+    color: var(--secondary-color);
+}
+
+.docs-content {
+    max-width: 800px;
+}
+
+.doc-section {
+    margin-bottom: 3rem;
+}
+
+.doc-section h2 {
+    color: var(--primary-color);
+    margin-bottom: 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid var(--secondary-color);
+}
+
+.doc-section h3 {
+    margin: 1.5rem 0 0.5rem;
+}
+
+.upload-section {
+    background-color: white;
+    padding: 4rem 0;
+}
+
+.upload-area {
+    border: 3px dashed var(--secondary-color);
+    border-radius: 15px;
+    padding: 4rem;
+    text-align: center;
+    margin-bottom: 2rem;
+    transition: background-color 0.3s, border-color 0.3s;
+    cursor: pointer;
+}
+
+.upload-area:hover,
+.upload-area.drag-over {
+    background-color: var(--background-color);
+    border-color: var(--accent-color);
+}
+
+.upload-icon {
+    font-size: 4rem;
+    margin-bottom: 1rem;
+}
+
+.upload-content h2 {
+    margin-bottom: 0.5rem;
+}
+
+.options-panel {
+    background-color: var(--background-color);
+    padding: 2rem;
+    border-radius: 10px;
+    margin-bottom: 2rem;
+}
+
+.options-panel h3 {
+    margin-bottom: 1.5rem;
+    color: var(--primary-color);
+}
+
+.option-group {
+    margin-bottom: 1.5rem;
+}
+
+.option-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: bold;
+}
+
+.option-group select,
+.option-group input {
+    width: 100%;
+    padding: 0.8rem;
+    border: 1px solid var(--border-color);
+    border-radius: 5px;
+    font-size: 1rem;
+}
+
+.btn-small {
+    padding: 0.5rem 1rem;
+    font-size: 0.9rem;
+}
+
+.results-panel {
+    background-color: var(--background-color);
+    padding: 2rem;
+    border-radius: 10px;
+}
+
+.results-panel h3 {
+    margin-bottom: 1rem;
+}
+
+.result-item {
+    background-color: white;
+    padding: 1.5rem;
+    border-radius: 10px;
+    margin-bottom: 1rem;
+}
+
+.result-item h4 {
+    color: var(--primary-color);
+    margin-bottom: 0.5rem;
+}
+
+.example-section {
+    background-color: var(--background-color);
+    padding: 4rem 0;
+}
+
+.example-section h2 {
+    text-align: center;
+    margin-bottom: 1rem;
+}
+
+.example-section > .container > p {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.example-files {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+}
+
+.example-card {
+    background-color: white;
+    padding: 1.5rem;
+    border-radius: 10px;
+    text-align: center;
+}
+
+.example-card h4 {
+    margin-bottom: 0.5rem;
+}
+
+.example-card p {
+    margin-bottom: 1rem;
+    opacity: 0.8;
+}

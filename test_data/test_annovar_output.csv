@@ -1,0 +1,11 @@
+CHROM,POS,REF,ALT,Gene,CLNSIG,CADD,gnomad_exom_af
+chr1,11850678,C,T,TP53,Pathogenic,28.1,0.0001
+chr3,169103481,G,A,MLH1,Likely Pathogenic,26.5,0.0002
+chr7,117171655,T,G,EGFR,Benign,12.3,0.35
+chr12,25215421,C,T,BRCA1,Uncertain significance,22.1,0.001
+chr17,43029471,A,G,BRCA2,Pathogenic,32.0,0.00001
+chr19,11098216,C,T,LDLR,Likely Benign,8.5,0.25
+chr5,112768682,G,A,APC,Pathogenic,29.8,0.00005
+chr11,69476930,C,T,CTNND1,Benign,6.2,0.45
+chr22,23827736,T,G,SMPD1,Likely Pathogenic,31.2,0.0003
+chrX,15441171,C,T,F8,Pathogenic,27.5,0.00015

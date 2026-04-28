@@ -1,0 +1,7 @@
+CHROM,POS,REF,ALT,Gene,ClinVar,CADD,gnomAD,ACMG_Criteria,Classification
+chr1,11850678,C,T,TP53,pathogenic,28.1,0.0001,"PS,BA1",pathogenic
+chr3,169103481,G,A,MLH1,likely pathogenic,26.5,0.0002,"PS,BA1",likely pathogenic
+chr17,43029471,A,G,BRCA2,pathogenic,32.0,1e-05,"PS,BA1",pathogenic
+chr5,112768682,G,A,APC,pathogenic,29.8,5e-05,"PS,BA1",pathogenic
+chr22,23827736,T,G,SMPD1,likely pathogenic,31.2,0.0003,"PS,BA1",likely pathogenic
+chrX,15441171,C,T,F8,pathogenic,27.5,0.00015,"PS,BA1",pathogenic

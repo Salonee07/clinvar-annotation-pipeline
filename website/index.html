@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VCF ACMG Pipeline - Genetic Variant Analysis</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="container">
+                <a href="index.html" class="logo">ACMG Pipeline</a>
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="features.html">Features</a></li>
+                    <li><a href="docs.html">Documentation</a></li>
+                    <li><a href="try.html">Try It</a></li>
+                    <li><a href="https://github.com/yourusername/vcf-acmg-pipeline">GitHub</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <h1>VCF ACMG Variant Classification Pipeline</h1>
+            <p class="tagline">Comprehensive genetic variant analysis with ACMG criteria filtering, clinical interpretation, and pedigree analysis</p>
+            <div class="hero-buttons">
+                <a href="try.html" class="btn btn-primary">Try Online</a>
+                <a href="docs.html" class="btn btn-secondary">Documentation</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="features-preview">
+        <div class="container">
+            <h2>Key Features</h2>
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🧬</div>
+                    <h3>Multi-Format Input</h3>
+                    <p>Supports VCF and FASTA files with automatic genome type detection</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📊</div>
+                    <h3>ACMG Filtering</h3>
+                    <p>Filter variants by CADD scores, gnomAD frequency, and ClinVar significance</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🏥</div>
+                    <h3>Clinical Interpretation</h3>
+                    <p>Gene function, disease associations, drug response recommendations</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">👨‍👩‍👧</div>
+                    <h3>Pedigree Analysis</h3>
+                    <p>Predict child genome from parental sequences and calculate disease risk</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="quick-start">
+        <div class="container">
+            <h2>Quick Start</h2>
+            <div class="code-block">
+                <code>
+# From VCF<br>
+nextflow run main.nf --input_vcf input.vcf<br>
+<br>
+# From FASTA (auto-detect genome)<br>
+nextflow run main.nf --input_fasta input.fasta --reference reference.fa<br>
+<br>
+# Pedigree analysis<br>
+nextflow run main.nf --input_pedigree parent1.fasta,parent2.fasta
+                </code>
+            </div>
+        </div>
+    </section>
+
+    <section class="supported-genomes">
+        <div class="container">
+            <h2>Supported Genome Types</h2>
+            <table class="genome-table">
+                <thead>
+                    <tr>
+                        <th>Genome Type</th>
+                        <th>Examples</th>
+                        <th>Circular</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Nuclear DNA</td>
+                        <td>chr1-chr22, X, Y</td>
+                        <td>No</td>
+                    </tr>
+                    <tr>
+                        <td>Mitochondrion</td>
+                        <td>MT, NC_012920.1, chrM</td>
+                        <td>Yes</td>
+                    </tr>
+                    <tr>
+                        <td>Chloroplast</td>
+                        <td>Plastid sequences</td>
+                        <td>Yes</td>
+                    </tr>
+                    <tr>
+                        <td>Sex chromosomes</td>
+                        <td>chrX, chrY</td>
+                        <td>No</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>VCF ACMG Pipeline - Open Source Bioinformatics Tool</p>
+            <p class="license">MIT License</p>
+        </div>
+    </footer>
+</body>
+</html>

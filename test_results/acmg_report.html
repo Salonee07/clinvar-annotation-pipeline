@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>ACMG Variant Classification Report</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; }
+        h1 { color: #2c3e50; }
+        h2 { color: #34495e; border-bottom: 2px solid #3498db; padding-bottom: 10px; }
+        table { border-collapse: collapse; width: 100%; margin-bottom: 30px; }
+        th, td { border: 1px solid #ddd; padding: 10px; text-align: left; }
+        th { background-color: #3498db; color: white; }
+        tr:nth-child(even) { background-color: #f9f9f9; }
+        .pathogenic { color: #e74c3c; font-weight: bold; }
+        .likely-pathogenic { color: #c0392b; font-weight: bold; }
+        .uncertain { color: #f39c12; }
+        .benign { color: #27ae60; }
+        .clinical-section { background-color: #f8f9fa; padding: 20px; margin: 20px 0; border-radius: 8px; }
+        .gene-info { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+        .info-label { font-weight: bold; color: #2c3e50; }
+        .criteria { font-size: 0.9em; color: #555; }
+    </style>
+</head>
+<body>
+    <h1>ACMG Variant Classification Report</h1>
+    <p>Total variants: 6</p>
+
+    <div class="clinical-section">
+        <h2>TP53 - <span class="pathogenic">PATHOGENIC</span></h2>
+        <table>
+            <tr>
+                <th>Chrom</th>
+                <th>Position</th>
+                <th>Ref</th>
+                <th>Alt</th>
+                <th>CADD</th>
+                <th>gnomAD</th>
+            </tr>
+            <tr>
+                <td>chr1</td>
+                <td>11850678</td>
+                <td>C</td>
+                <td>T</td>
+                <td>28.1</td>
+                <td>0.0001</td>
+            </tr>
+        </table>
+
+        <h3>Gene Function</h3>
+        <p>Tumor suppressor gene</p>
+
+        <h3>Associated Diseases</h3>
+        <p>Li-Fraumeni syndrome; Various cancers (breast, ovarian, colon, lung, brain); Chronic lymphocytic leukemia</p>
+
+        <h3>Drug Response</h3>
+        <p>PARP inhibitors may be effective in TP53-deficient cancers</p>
+
+        <h3>ACMG Criteria</h3>
+        <p class="criteria">BA1: MAF > 5% in population databases (exomes or genomes)</p>
+
+        <h3>Clinical Interpretation</h3>
+        <p><strong>PATHOGENIC - Loss of function variants are highly pathogenic</strong></p>
+    </div>
+
+    <div class="clinical-section">
+        <h2>MLH1 - <span class="likely-pathogenic">LIKELY PATHOGENIC</span></h2>
+        <table>
+            <tr>
+                <th>Chrom</th>
+                <th>Position</th>
+                <th>Ref</th>
+                <th>Alt</th>
+                <th>CADD</th>
+                <th>gnomAD</th>
+            </tr>
+            <tr>
+                <td>chr3</td>
+                <td>169103481</td>
+                <td>G</td>
+                <td>A</td>
+                <td>26.5</td>
+                <td>0.0002</td>
+            </tr>
+        </table>
+
+        <h3>Gene Function</h3>
+        <p>DNA mismatch repair</p>
+
+        <h3>Associated Diseases</h3>
+        <p>Lynch syndrome (HNPCC); Colorectal cancer; Endometrial cancer; Ovarian cancer</p>
+
+        <h3>Drug Response</h3>
+        <p>Immunotherapy may be effective in MMR-deficient tumors</p>
+
+        <h3>ACMG Criteria</h3>
+        <p class="criteria">BA1: MAF > 5% in population databases (exomes or genomes)</p>
+
+        <h3>Clinical Interpretation</h3>
+        <p><strong>PATHOGENIC - Lynch syndrome follows autosomal dominant inheritance</strong></p>
+    </div>
+
+    <div class="clinical-section">
+        <h2>BRCA2 - <span class="pathogenic">PATHOGENIC</span></h2>
+        <table>
+            <tr>
+                <th>Chrom</th>
+                <th>Position</th>
+                <th>Ref</th>
+                <th>Alt</th>
+                <th>CADD</th>
+                <th>gnomAD</th>
+            </tr>
+            <tr>
+                <td>chr17</td>
+                <td>43029471</td>
+                <td>A</td>
+                <td>G</td>
+                <td>32.0</td>
+                <td>1e-05</td>
+            </tr>
+        </table>
+
+        <h3>Gene Function</h3>
+        <p>DNA repair, homologous recombination</p>
+
+        <h3>Associated Diseases</h3>
+        <p>Hereditary breast cancer; Pancreatic cancer; Prostate cancer</p>
+
+        <h3>Drug Response</h3>
+        <p>PARP inhibitors (olaparib, rucaparib, niraparib)</p>
+
+        <h3>ACMG Criteria</h3>
+        <p class="criteria">BA1: MAF > 5% in population databases (exomes or genomes)</p>
+
+        <h3>Clinical Interpretation</h3>
+        <p><strong>PATHOGENIC - BRCA2 variants follow autosomal dominant inheritance with incomplete penetrance</strong></p>
+    </div>
+
+    <div class="clinical-section">
+        <h2>APC - <span class="pathogenic">PATHOGENIC</span></h2>
+        <table>
+            <tr>
+                <th>Chrom</th>
+                <th>Position</th>
+                <th>Ref</th>
+                <th>Alt</th>
+                <th>CADD</th>
+                <th>gnomAD</th>
+            </tr>
+            <tr>
+                <td>chr5</td>
+                <td>112768682</td>
+                <td>G</td>
+                <td>A</td>
+                <td>29.8</td>
+                <td>5e-05</td>
+            </tr>
+        </table>
+
+        <h3>Gene Function</h3>
+        <p>Wnt signaling pathway regulation</p>
+
+        <h3>Associated Diseases</h3>
+        <p>Familial adenomatous polyposis (FAP); Attenuated FAP; Colorectal cancer</p>
+
+        <h3>Drug Response</h3>
+        <p>NSAIDs may reduce polyp burden</p>
+
+        <h3>ACMG Criteria</h3>
+        <p class="criteria">BA1: MAF > 5% in population databases (exomes or genomes)</p>
+
+        <h3>Clinical Interpretation</h3>
+        <p><strong>PATHOGENIC - APC variants follow autosomal dominant inheritance with variable penetrance</strong></p>
+    </div>
+
+    <div class="clinical-section">
+        <h2>SMPD1 - <span class="likely-pathogenic">LIKELY PATHOGENIC</span></h2>
+        <table>
+            <tr>
+                <th>Chrom</th>
+                <th>Position</th>
+                <th>Ref</th>
+                <th>Alt</th>
+                <th>CADD</th>
+                <th>gnomAD</th>
+            </tr>
+            <tr>
+                <td>chr22</td>
+                <td>23827736</td>
+                <td>T</td>
+                <td>G</td>
+                <td>31.2</td>
+                <td>0.0003</td>
+            </tr>
+        </table>
+
+        <h3>Gene Function</h3>
+        <p>Sphingomyelin phosphodiesterase</p>
+
+        <h3>Associated Diseases</h3>
+        <p>Niemann-Pick disease type A; Niemann-Pick disease type B</p>
+
+        <h3>Drug Response</h3>
+        <p>No targeted therapy available; supportive care</p>
+
+        <h3>ACMG Criteria</h3>
+        <p class="criteria">BA1: MAF > 5% in population databases (exomes or genomes)</p>
+
+        <h3>Clinical Interpretation</h3>
+        <p><strong>PATHOGENIC - SMPD1 variants follow autosomal recessive inheritance</strong></p>
+    </div>
+
+    <div class="clinical-section">
+        <h2>F8 - <span class="pathogenic">PATHOGENIC</span></h2>
+        <table>
+            <tr>
+                <th>Chrom</th>
+                <th>Position</th>
+                <th>Ref</th>
+                <th>Alt</th>
+                <th>CADD</th>
+                <th>gnomAD</th>
+            </tr>
+            <tr>
+                <td>chrX</td>
+                <td>15441171</td>
+                <td>C</td>
+                <td>T</td>
+                <td>27.5</td>
+                <td>0.00015</td>
+            </tr>
+        </table>
+
+        <h3>Gene Function</h3>
+        <p>Coagulation factor VIII</p>
+
+        <h3>Associated Diseases</h3>
+        <p>Hemophilia A; Factor VIII deficiency</p>
+
+        <h3>Drug Response</h3>
+        <p>Factor VIII replacement therapy, emicizumab</p>
+
+        <h3>ACMG Criteria</h3>
+        <p class="criteria">BA1: MAF > 5% in population databases (exomes or genomes)</p>
+
+        <h3>Clinical Interpretation</h3>
+        <p><strong>PATHOGENIC - F8 variants follow X-linked recessive inheritance</strong></p>
+    </div>
+</body>
+</html>
