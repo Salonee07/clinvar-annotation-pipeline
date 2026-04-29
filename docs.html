@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Documentation - VCF ACMG Pipeline</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="container">
+                <a href="index.html" class="logo">ACMG Pipeline</a>
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="features.html">Features</a></li>
+                    <li><a href="docs.html">Documentation</a></li>
+                    <li><a href="try.html">Try It</a></li>
+                    <li><a href="https://github.com/yourusername/vcf-acmg-pipeline">GitHub</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <section class="page-header">
+        <div class="container">
+            <h1>Documentation</h1>
+            <p>Complete guide to using the VCF ACMG Pipeline</p>
+        </div>
+    </section>
+
+    <section class="documentation">
+        <div class="container">
+            <div class="docs-sidebar">
+                <h3>Contents</h3>
+                <ul>
+                    <li><a href="#installation">Installation</a></li>
+                    <li><a href="#quickstart">Quick Start</a></li>
+                    <li><a href="#input-formats">Input Formats</a></li>
+                    <li><a href="#usage">Usage</a></li>
+                    <li><a href="#output">Output Files</a></li>
+                    <li><a href="#configuration">Configuration</a></li>
+                </ul>
+            </div>
+
+            <div class="docs-content">
+                <div id="installation" class="doc-section">
+                    <h2>Installation</h2>
+                    <h3>Requirements</h3>
+                    <ul>
+                        <li>Nextflow or Snakemake</li>
+                        <li>Python 3.8+</li>
+                        <li>ANNOVAR or VEP (for variant annotation)</li>
+                    </ul>
+                    <h3>Python Dependencies</h3>
+                    <div class="code-block">
+                        <code>pip install pandas numpy pysam Biopython</code>
+                    </div>
+                    <h3>Download Annotation Databases</h3>
+                    <div class="code-block">
+                        <code># ANNOVAR<br>
+table_annovar.pl -buildver hg38 -dbtype refGene humandb/ -protocol refGene<br>
+<br>
+# VEP<br>
+vep_install -a cf -s homo_sapiens -y</code>
+                    </div>
+                </div>
+
+                <div id="quickstart" class="doc-section">
+                    <h2>Quick Start</h2>
+                    <h3>Nextflow</h3>
+                    <div class="code-block">
+                        <code># From VCF<br>
+nextflow run main.nf --input_vcf input.vcf --annot_tool annovar<br>
+<br>
+# From FASTA<br>
+nextflow run main.nf --input_fasta input.fasta --reference reference.fa<br>
+<br>
+# Pedigree analysis<br>
+nextflow run main.nf --input_pedigree parent1.fasta,parent2.fasta --reference reference.fa</code>
+                    </div>
+                </div>
+
+                <div id="input-formats" class="doc-section">
+                    <h2>Input Formats</h2>
+                    <h3>VCF Format</h3>
+                    <div class="code-block">
+                        <code>#CHROM  POS     ID      REF     ALT     QUAL    FILTER  INFO<br>
+chr1    11850678 .       C       T       .       PASS    DP=50;AF=0.3</code>
+                    </div>
+                    <h3>FASTA Format</h3>
+                    <div class="code-block">
+                        <code>>NC_012920.1 Homo sapiens mitochondrion<br>
+GATCACAGGTCTATCACCCTATTAACCACTCACGGGAGCTCTCCATGCATTTGGTATTTTCGTCTGGGGG</code>
+                    </div>
+                </div>
+
+                <div id="usage" class="doc-section">
+                    <h2>Usage</h2>
+                    <h3>Command Line Parameters</h3>
+                    <table class="params-table">
+                        <thead>
+                            <tr>
+                                <th>Parameter</th>
+                                <th>Description</th>
+                                <th>Default</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>--input_vcf</td><td>Input VCF file</td><td>-</td></tr>
+                            <tr><td>--input_fasta</td><td>Input FASTA file</td><td>-</td></tr>
+                            <tr><td>--input_pedigree</td><td>Parent1,Parent2 FASTA files</td><td>-</td></tr>
+                            <tr><td>--reference</td><td>Reference genome</td><td>reference.fa</td></tr>
+                            <tr><td>--annot_tool</td><td>Annotation tool (annovar/vep)</td><td>annovar</td></tr>
+                            <tr><td>--genome_type</td><td>Genome type for processing</td><td>auto</td></tr>
+                            <tr><td>--cadd_min</td><td>Minimum CADD score</td><td>25</td></tr>
+                            <tr><td>--gnomad_max</td><td>Maximum gnomAD AF</td><td>0.001</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div id="output" class="doc-section">
+                    <h2>Output Files</h2>
+                    <table class="output-table">
+                        <thead>
+                            <tr>
+                                <th>File</th>
+                                <th>Description</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>pathogenic_variants.csv</td><td>Filtered variants meeting ACMG criteria</td></tr>
+                            <tr><td>pathogenic_variants_clinical.csv</td><td>Variants with clinical interpretation</td></tr>
+                            <tr><td>acmg_report.html</td><td>Interactive HTML report</td></tr>
+                            <tr><td>child_genome.fasta</td><td>Predicted child genome (pedigree mode)</td></tr>
+                            <tr><td>disease_risk_report.json</td><td>Disease probabilities (pedigree mode)</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div id="configuration" class="doc-section">
+                    <h2>Configuration</h2>
+                    <p>Edit <code>nextflow.config</code> to customize:</p>
+                    <ul>
+                        <li>CADD score threshold</li>
+                        <li>gnomAD maximum allele frequency</li>
+                        <li>Annotation tool selection</li>
+                        <li>Output directory</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>VCF ACMG Pipeline - Open Source Bioinformatics Tool</p>
+            <p class="license">MIT License</p>
+        </div>
+    </footer>
+</body>
+</html>

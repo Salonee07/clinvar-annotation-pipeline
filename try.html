@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Try It - VCF ACMG Pipeline</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="container">
+                <a href="index.html" class="logo">ACMG Pipeline</a>
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="features.html">Features</a></li>
+                    <li><a href="docs.html">Documentation</a></li>
+                    <li><a href="try.html">Try It</a></li>
+                    <li><a href="https://github.com/yourusername/vcf-acmg-pipeline">GitHub</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <section class="page-header">
+        <div class="container">
+            <h1>Try It Online</h1>
+            <p>Upload your VCF or FASTA file for analysis</p>
+        </div>
+    </section>
+
+    <section class="upload-section">
+        <div class="container">
+            <div class="upload-area" id="dropZone">
+                <div class="upload-content">
+                    <div class="upload-icon">📁</div>
+                    <h2>Drop your file here</h2>
+                    <p>or click to select</p>
+                    <input type="file" id="fileInput" accept=".vcf,.fasta,.fa" hidden>
+                </div>
+            </div>
+
+            <div class="options-panel">
+                <h3>Analysis Options</h3>
+
+                <div class="option-group">
+                    <label for="genomeType">Genome Type</label>
+                    <select id="genomeType">
+                        <option value="auto">Auto-detect</option>
+                        <option value="nuclear">Nuclear DNA</option>
+                        <option value="mitochondrion">Mitochondrion</option>
+                        <option value="chloroplast">Chloroplast</option>
+                        <option value="sex_chromosome">Sex Chromosome</option>
+                    </select>
+                </div>
+
+                <div class="option-group">
+                    <label for="annotTool">Annotation Tool</label>
+                    <select id="annotTool">
+                        <option value="annovar">ANNOVAR</option>
+                        <option value="vep">VEP</option>
+                    </select>
+                </div>
+
+                <div class="option-group">
+                    <label for="caddMin">Minimum CADD Score</label>
+                    <input type="number" id="caddMin" value="25" min="1" max="99">
+                </div>
+
+                <div class="option-group">
+                    <label for="gnomadMax">Maximum gnomAD AF</label>
+                    <input type="number" id="gnomadMax" value="0.001" step="0.0001" min="0" max="1">
+                </div>
+
+                <button class="btn btn-primary" id="analyzeBtn">Analyze File</button>
+            </div>
+
+            <div class="results-panel" id="resultsPanel" style="display: none;">
+                <h3>Analysis Results</h3>
+                <div id="resultsContent"></div>
+                <button class="btn btn-secondary" id="downloadBtn">Download Results</button>
+            </div>
+        </div>
+    </section>
+
+    <section class="example-section">
+        <div class="container">
+            <h2>Example Files</h2>
+            <p>Download sample files to test the pipeline:</p>
+            <div class="example-files">
+                <div class="example-card">
+                    <h4>VCF Example</h4>
+                    <p>Small VCF file with pathogenic variants</p>
+                    <a href="#" class="btn btn-small">Download</a>
+                </div>
+                <div class="example-card">
+                    <h4>Mitochondrial FASTA</h4>
+                    <p>NC_012920.1 reference sequence</p>
+                    <a href="#" class="btn btn-small">Download</a>
+                </div>
+                <div class="example-card">
+                    <h4>Pedigree Example</h4>
+                    <p>Two parental genomes for child prediction</p>
+                    <a href="#" class="btn btn-small">Download</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>VCF ACMG Pipeline - Open Source Bioinformatics Tool</p>
+            <p class="license">MIT License</p>
+        </div>
+    </footer>
+
+    <script>
+        const dropZone = document.getElementById('dropZone');
+        const fileInput = document.getElementById('fileInput');
+        const analyzeBtn = document.getElementById('analyzeBtn');
+        const resultsPanel = document.getElementById('resultsPanel');
+
+        dropZone.addEventListener('click', () => fileInput.click());
+
+        dropZone.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            dropZone.classList.add('drag-over');
+        });
+
+        dropZone.addEventListener('dragleave', () => {
+            dropZone.classList.remove('drag-over');
+        });
+
+        dropZone.addEventListener('drop', (e) => {
+            e.preventDefault();
+            dropZone.classList.remove('drag-over');
+            const files = e.dataTransfer.files;
+            if (files.length > 0) {
+                handleFile(files[0]);
+            }
+        });
+
+        fileInput.addEventListener('change', (e) => {
+            if (e.target.files.length > 0) {
+                handleFile(e.target.files[0]);
+            }
+        });
+
+        function handleFile(file) {
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                const content = e.target.result;
+                document.getElementById('resultsContent').innerHTML = `
+                    <div class="result-item">
+                        <h4>File: ${file.name}</h4>
+                        <p>Size: ${(file.size / 1024).toFixed(2)} KB</p>
+                        <p>Status: File uploaded successfully</p>
+                    </div>
+                `;
+                resultsPanel.style.display = 'block';
+            };
+            reader.readAsText(file);
+        }
+
+        analyzeBtn.addEventListener('click', () => {
+            alert('Analysis would run here. In a real deployment, this would connect to a backend service.');
+        });
+    </script>
+</body>
+</html>
