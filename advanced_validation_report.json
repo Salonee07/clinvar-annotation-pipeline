@@ -1,0 +1,44 @@
+{
+  "mendelian": {
+    "test_name": "Mendelian Consistency",
+    "total_positions": 1000,
+    "variant_positions": 4,
+    "genotype_concordance": [
+      {
+        "position": 100,
+        "father": "T",
+        "child": "T",
+        "concordant": true
+      },
+      {
+        "position": 200,
+        "father": "G",
+        "child": "G",
+        "concordant": true
+      },
+      {
+        "position": 400,
+        "father": "T",
+        "child": "T",
+        "concordant": true
+      }
+    ],
+    "phase_consistency": [],
+    "passed": true
+  },
+  "denovo": {
+    "test_name": "De Novo Detection",
+    "inherited_count": 3,
+    "denovo_count": 2,
+    "inherited_correct": 3,
+    "denovo_detected": 2,
+    "false_positives": [],
+    "passed": true
+  },
+  "reciprocal": {
+    "test_name": "Reciprocal Test",
+    "variant_count": 3,
+    "swap_concordance": true,
+    "passed": true
+  }
+}

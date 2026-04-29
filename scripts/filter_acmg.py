@@ -24,29 +24,56 @@ def filter_by_acmg(df, min_cadd=25, max_gnomad=0.001, include_vus=False):
     filtered = []
 
     for _, row in df.iterrows():
-        clinvar = str(row.get('CLNSIG', '')).lower()
-        cadd = float(row.get('CADD', 0))
-        gnomad = float(row.get('gnomad_exom_af', 0))
+        clinvar_raw = str(row.get('CLNSIG', ''))
+        clinvar = clinvar_raw.lower()
+        clinvar_clean = clinvar_raw.title() if clinvar_raw else 'VUS'
+
+        cadd_val = row.get('CADD', 0)
+        if cadd_val == '.' or cadd_val == '' or pd.isna(cadd_val):
+            cadd = 0
+        else:
+            try:
+                cadd = float(cadd_val)
+            except (ValueError, TypeError):
+                cadd = 0
+
+        gnomad_val = row.get('gnomad_exom_af', 0)
+        if gnomad_val == '.' or gnomad_val == '' or pd.isna(gnomad_val):
+            gnomad = 0
+        else:
+            try:
+                gnomad = float(gnomad_val)
+            except (ValueError, TypeError):
+                gnomad = 0
 
         is_pathogenic = clinvar in ['pathogenic', 'likely pathogenic']
         is_likely_benign = clinvar in ['likely benign', 'benign']
+        is_vus = clinvar == '' or 'uncertain' in clinvar
 
         if is_likely_benign:
             continue
 
-        if not is_pathogenic and not (include_vus and 'uncertain' in clinvar):
+        if is_pathogenic:
+            pass
+        elif is_likely_benign:
+            continue
+        elif is_vus:
+            pass
+        elif clinvar == '':
+            pass
+        else:
             continue
 
-        if gnomad > max_gnomad and gnomad != '.':
+        if gnomad > max_gnomad and gnomad != 0:
             continue
 
-        if cadd < min_cadd and cadd != '.':
+        if cadd < min_cadd and cadd != 0:
             continue
 
         criteria = []
         if is_pathogenic:
             criteria.append('PS' if cadd >= min_cadd else 'PM')
-        if gnomad == 0 or gnomad == '.':
+        if gnomad == 0:
             criteria.append('PP1')
         if cadd >= min_cadd:
             criteria.append('BA1')
@@ -57,11 +84,11 @@ def filter_by_acmg(df, min_cadd=25, max_gnomad=0.001, include_vus=False):
             'REF': row.get('REF', ''),
             'ALT': row.get('ALT', ''),
             'Gene': row.get('Gene', ''),
-            'ClinVar': clinvar,
+            'ClinVar': clinvar_clean,
             'CADD': cadd,
             'gnomAD': gnomad,
             'ACMG_Criteria': ','.join(criteria),
-            'Classification': clinvar if clinvar else 'VUS'
+            'Classification': clinvar_clean if clinvar else 'VUS'
         })
 
     return pd.DataFrame(filtered)

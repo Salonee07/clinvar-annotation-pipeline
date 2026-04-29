@@ -1,0 +1,20 @@
+##fileformat=VCFv4.2
+##reference=GRCh38
+##INFO=<ID=GENE,Number=1,Type=String,Description='Gene Name'>
+##INFO=<ID=CADD,Number=1,Type=Float,Description='CADD Score'>
+##INFO=<ID=GNOMAD_AF,Number=1,Type=Float,Description='gnomAD Allele Frequency'>
+##INFO=<ID=CLNSIG,Number=1,Type=String,Description='ClinVar Significance'>
+##INFO=<ID=DISEASE,Number=1,Type=String,Description='Associated Disease'>
+#CHROM	POS	ID	REF	ALT	QUAL	FILTER	INFO
+17	43044295	.	C	T	.	PASS	GENE=TP53;CADD=32;GNOMAD_AF=0.0001;CLNSIG=Pathogenic;DISEASE=Li-Fraumeni syndrome
+17	41244926	.	G	A	.	PASS	GENE=BRCA1;CADD=35;GNOMAD_AF=1e-05;CLNSIG=Pathogenic;DISEASE=Hereditary breast/ovarian cancer
+13	32914439	.	A	G	.	PASS	GENE=BRCA2;CADD=30;GNOMAD_AF=5e-05;CLNSIG=Pathogenic;DISEASE=Hereditary breast cancer
+3	37091748	.	C	T	.	PASS	GENE=MLH1;CADD=28;GNOMAD_AF=0.0002;CLNSIG=Pathogenic;DISEASE=Lynch syndrome
+5	112775846	.	G	A	.	PASS	GENE=APC;CADD=33;GNOMAD_AF=1e-05;CLNSIG=Pathogenic;DISEASE=Familial adenomatous polyposis
+19	11092918	.	C	T	.	PASS	GENE=LDLR;CADD=29;GNOMAD_AF=0.0001;CLNSIG=Pathogenic;DISEASE=Familial hypercholesterolemia
+X	154435000	.	G	A	.	PASS	GENE=F8;CADD=31;GNOMAD_AF=0.0002;CLNSIG=Pathogenic;DISEASE=Hemophilia A
+17	43050000	.	A	G	.	PASS	GENE=TP53;CADD=2;GNOMAD_AF=0.25;CLNSIG=Benign;DISEASE=None
+17	41246000	.	T	C	.	PASS	GENE=BRCA1;CADD=1;GNOMAD_AF=0.15;CLNSIG=Benign;DISEASE=None
+13	32915000	.	C	T	.	PASS	GENE=BRCA2;CADD=3;GNOMAD_AF=0.3;CLNSIG=Benign;DISEASE=None
+17	43048000	.	G	T	.	PASS	GENE=TP53;CADD=18;GNOMAD_AF=0.001;CLNSIG=Uncertain significance;DISEASE=Unknown
+17	41247000	.	A	C	.	PASS	GENE=BRCA1;CADD=15;GNOMAD_AF=0.002;CLNSIG=Uncertain significance;DISEASE=Unknown

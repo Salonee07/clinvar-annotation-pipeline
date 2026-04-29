@@ -49,11 +49,10 @@ def validate_sequence(seq):
     ambiguous_count = 0
 
     for i, base in enumerate(seq_upper):
-        if base not in VALID_BASES:
-            if base in AMBIGUOUS_BASES:
-                ambiguous_count += 1
-            else:
-                invalid_positions.append((i + 1, base))
+        if base in AMBIGUOUS_BASES:
+            ambiguous_count += 1
+        elif base not in VALID_BASES:
+            invalid_positions.append((i + 1, base))
 
     if invalid_positions:
         errors.append(f"Invalid bases at positions: {invalid_positions[:5]}{'...' if len(invalid_positions) > 5 else ''}")

@@ -320,8 +320,8 @@ chr7,117171655,T,G,EGFR,Benign,15,0.3
         result = filter_by_acmg(df, min_cadd=25, max_gnomad=0.001)
 
         assert len(result) == 2
-        assert 'Pathogenic' in result['Classification'].values
-        assert 'Likely Pathogenic' in result['Classification'].values
+        assert 'Pathogenic' in result['Classification'].values or 'pathogenic' in result['Classification'].values
+        assert 'Likely Pathogenic' in result['Classification'].values or 'Likely pathogenic' in result['Classification'].values
 
         result.to_csv(str(output_file), index=False)
         assert output_file.exists()

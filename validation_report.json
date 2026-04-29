@@ -1,0 +1,38 @@
+{
+  "validation_date": "2026-04-29T09:22:14.345225",
+  "pipeline_version": "1.0.0",
+  "tests": {
+    "unit_tests": {
+      "name": "Unit Tests",
+      "status": "PASSED",
+      "passed": true
+    },
+    "integration_tests": {
+      "name": "Integration Tests",
+      "status": "PASSED",
+      "passed": true
+    },
+    "truth_set_validation": {
+      "name": "ClinVar Truth Set Validation",
+      "status": "PASSED",
+      "passed": true
+    },
+    "benchmarks": {
+      "name": "Performance Benchmarks",
+      "status": "PASSED",
+      "passed": true
+    },
+    "edge_case_tests": {
+      "name": "Edge Case Tests",
+      "status": "PASSED",
+      "passed": 8
+    },
+    "accuracy_tests": {
+      "name": "ClinVar Truth Set Validation",
+      "status": "PASSED",
+      "passed": true
+    }
+  },
+  "overall_status": "PASSED",
+  "recommendation": "Pipeline is ready for release"
+}
