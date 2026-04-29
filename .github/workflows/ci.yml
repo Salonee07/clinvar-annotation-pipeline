@@ -157,13 +157,15 @@ jobs:
     
     - name: Test ACMG filtering (with sample data)
       run: |
-        cd test_data && ls -la *.csv || echo "No CSV files, skipping filter test"
-        cd ..
-        # Create minimal test input if needed
-        echo "CHROM,POS,REF,ALT,Gene,CLNSIG,CADD,gnomad_exom_af" > test_results/minimal_input.csv
-        echo "chr1,11850678,C,T,TP53,Pathogenic,28,0.0001" >> test_results/minimal_input.csv
-        echo "chr3,169103481,G,A,MLH1,Likely Pathogenic,26,0.0002" >> test_results/minimal_input.csv
-        python scripts/filter_acmg.py test_results/minimal_input.csv test_results/filtered.csv --cadd-min 25 --gnomad-max 0.001 || echo "Filter done"
+        # Create proper ANNOVAR-style test input
+        echo "CHROM,POS,REF,ALT,Gene,CLNSIG,CADD,gnomad_exom_af" > test_results/test_input.csv
+        echo "chr1,11850678,C,T,TP53,Pathogenic,28,0.0001" >> test_results/test_input.csv
+        echo "chr3,169103481,G,A,MLH1,Likely Pathogenic,26,0.0002" >> test_results/test_input.csv
+        echo "chr17,43029471,A,G,BRCA2,Pathogenic,32,0.00001" >> test_results/test_input.csv
+        echo "chr5,112768682,G,A,APC,Pathogenic,29,0.00005" >> test_results/test_input.csv
+        echo "chr22,23827736,T,G,SMPD1,Likely Pathogenic,31,0.0003" >> test_results/test_input.csv
+        # Run the filter
+        python scripts/filter_acmg.py test_results/test_input.csv test_results/filtered.csv --cadd-min 25 --gnomad-max 0.001
     
     - name: Test clinical interpretation
       run: |
