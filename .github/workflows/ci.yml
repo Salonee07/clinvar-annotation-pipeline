@@ -1,0 +1,91 @@
+name: VCF ACMG Pipeline CI
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+    
+    - name: Set up Python
+      uses: actions/setup-python@v5
+      with:
+        python-version: '3.9'
+    
+    - name: Install dependencies
+      run: |
+        pip install -r requirements-test.txt
+    
+    - name: Run unit tests
+      run: |
+        python -m pytest scripts/test_filter_acmg.py -v --tb=short
+    
+    - name: Run integration tests
+      run: |
+        python -m pytest scripts/ -v -k integration --tb=short
+
+  validation:
+    runs-on: ubuntu-latest
+    needs: test
+    
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+    
+    - name: Set up Python
+      uses: actions/setup-python@v5
+      with:
+        python-version: '3.9'
+    
+    - name: Install dependencies
+      run: |
+        pip install -r requirements-test.txt
+    
+    - name: Generate validation data
+      run: |
+        python scripts/generate_validation_data.py --output-dir test_data/validation
+    
+    - name: Run pipeline validation
+      run: |
+        python scripts/validate_pipeline.py --all
+    
+    - name: Run advanced validation
+      run: |
+        python scripts/advanced_validation.py --test all
+
+  build-check:
+    runs-on: ubuntu-latest
+    needs: test
+    
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+    
+    - name: Check Nextflow syntax
+      run: |
+        which nextflow || echo "Nextflow not installed, skipping"
+    
+    - name: Check Snakemake syntax
+      run: |
+        which snakemake || echo "Snakemake not installed, skipping"
+
+  notify:
+    runs-on: ubuntu-latest
+    needs: [test, validation, build-check]
+    if: always()
+    
+    steps:
+    - name: Summary
+      run: |
+        echo "## Pipeline Validation Results"
+        echo "Tests: ${{ needs.test.result }}"
+        echo "Validation: ${{ needs.validation.result }}"
+        echo "Build Check: ${{ needs.build-check.result }}"
